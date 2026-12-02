@@ -1,0 +1,10 @@
+{
+  "name": "simple-calculator",
+  "version": "1.0.0",
+  "description": "A simple calculator with add, subtract, multiply and divide",
+  "main": "calculator.js",
+  "scripts": {
+    "test": "node --test"
+  },
+  "license": "MIT"
+}
