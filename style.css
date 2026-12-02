@@ -7,3 +7,5 @@ button { background: #2563eb; color: #fff; border: none; cursor: pointer; }
 button:hover { background: #1d4ed8; }
 #result { font-weight: bold; min-height: 1.5em; }
 #result.error { color: #dc2626; }
+h2 { font-size: 1rem; margin-bottom: .25rem; }
+#history { margin: 0; padding-left: 1.5rem; color: #444; }
