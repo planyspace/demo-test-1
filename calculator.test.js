@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { add, subtract, multiply, divide } = require('./calculator');
+const { add, subtract, multiply, divide, createHistory } = require('./calculator');
 
 test('add', () => {
   assert.equal(add(2, 3), 5);
@@ -20,4 +20,14 @@ test('divide', () => {
 });
 test('divide by zero throws an error message', () => {
   assert.throws(() => divide(5, 0), { message: 'Cannot divide by zero' });
+});
+
+test('history keeps only the last 5 calculations, newest first', () => {
+  const h = createHistory(5);
+  assert.deepEqual(h.entries(), []);
+  for (let i = 1; i <= 7; i++) h.add(i, 'add', 1, i + 1);
+  const e = h.entries();
+  assert.equal(e.length, 5);
+  assert.equal(e[0], '7 + 1 = 8');
+  assert.equal(e[4], '3 + 1 = 4');
 });

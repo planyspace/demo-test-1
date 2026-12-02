@@ -8,14 +8,30 @@ function divide(a, b) {
 
 const calculator = { add, subtract, multiply, divide };
 
+const SYMBOLS = { add: '+', subtract: '−', multiply: '×', divide: '÷' };
+
+// Keeps only the most recent `limit` entries, newest first.
+function createHistory(limit = 5) {
+  const items = [];
+  return {
+    add(a, op, b, result) {
+      items.unshift(`${a} ${SYMBOLS[op] || op} ${b} = ${result}`);
+      if (items.length > limit) items.length = limit;
+    },
+    entries() { return items.slice(); },
+  };
+}
+
 if (typeof module !== 'undefined' && module.exports) {
-  module.exports = calculator;
+  module.exports = { ...calculator, createHistory };
 }
 
 if (typeof document !== 'undefined') {
   document.addEventListener('DOMContentLoaded', () => {
     const form = document.getElementById('calc-form');
     const result = document.getElementById('result');
+    const historyList = document.getElementById('history');
+    const history = createHistory(5);
     form.addEventListener('submit', (e) => {
       e.preventDefault();
       const a = parseFloat(document.getElementById('a').value);
@@ -28,7 +44,14 @@ if (typeof document !== 'undefined') {
         return;
       }
       try {
-        result.textContent = 'Result: ' + calculator[op](a, b);
+        const value = calculator[op](a, b);
+        result.textContent = 'Result: ' + value;
+        history.add(a, op, b, value);
+        historyList.replaceChildren(...history.entries().map((text) => {
+          const li = document.createElement('li');
+          li.textContent = text;
+          return li;
+        }));
       } catch (err) {
         result.textContent = 'Error: ' + err.message;
         result.classList.add('error');

@@ -15,6 +15,8 @@ divide(10, 2);  // 5
 divide(1, 0);   // throws Error('Cannot divide by zero')
 ```
 
+Below the result, the last 5 calculations are listed (newest first).
+
 ## Tests
 
 ```
