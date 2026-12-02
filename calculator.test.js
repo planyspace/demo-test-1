@@ -31,3 +31,12 @@ test('history keeps only the last 5 calculations, newest first', () => {
   assert.equal(e[0], '7 + 1 = 8');
   assert.equal(e[4], '3 + 1 = 4');
 });
+
+test('history clear empties the history and it can be reused', () => {
+  const h = createHistory(5);
+  h.add(1, 'add', 2, 3);
+  h.clear();
+  assert.deepEqual(h.entries(), []);
+  h.add(2, 'multiply', 3, 6);
+  assert.deepEqual(h.entries(), ['2 × 3 = 6']);
+});

@@ -19,6 +19,7 @@ function createHistory(limit = 5) {
       if (items.length > limit) items.length = limit;
     },
     entries() { return items.slice(); },
+    clear() { items.length = 0; },
   };
 }
 
@@ -32,6 +33,17 @@ if (typeof document !== 'undefined') {
     const result = document.getElementById('result');
     const historyList = document.getElementById('history');
     const history = createHistory(5);
+    const renderHistory = () => {
+      historyList.replaceChildren(...history.entries().map((text) => {
+        const li = document.createElement('li');
+        li.textContent = text;
+        return li;
+      }));
+    };
+    document.getElementById('clear-history').addEventListener('click', () => {
+      history.clear();
+      renderHistory();
+    });
     form.addEventListener('submit', (e) => {
       e.preventDefault();
       const a = parseFloat(document.getElementById('a').value);
@@ -47,11 +59,7 @@ if (typeof document !== 'undefined') {
         const value = calculator[op](a, b);
         result.textContent = 'Result: ' + value;
         history.add(a, op, b, value);
-        historyList.replaceChildren(...history.entries().map((text) => {
-          const li = document.createElement('li');
-          li.textContent = text;
-          return li;
-        }));
+        renderHistory();
       } catch (err) {
         result.textContent = 'Error: ' + err.message;
         result.classList.add('error');
