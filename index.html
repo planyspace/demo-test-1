@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Simple Calculator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="calculator">
+    <h1>Simple Calculator</h1>
+    <form id="calc-form">
+      <input id="a" type="number" step="any" placeholder="First number" aria-label="First number" required>
+      <select id="op" aria-label="Operation">
+        <option value="add">+ Add</option>
+        <option value="subtract">− Subtract</option>
+        <option value="multiply">× Multiply</option>
+        <option value="divide">÷ Divide</option>
+      </select>
+      <input id="b" type="number" step="any" placeholder="Second number" aria-label="Second number" required>
+      <button type="submit">Calculate</button>
+    </form>
+    <p id="result" role="status"></p>
+  </main>
+  <script src="calculator.js"></script>
+</body>
+</html>
