@@ -22,3 +22,7 @@ npm test
 ```
 
 Uses Node's built-in test runner (Node 18+), no dependencies needed.
+
+## Dark mode
+
+Use the toggle button at the top of the calculator to switch between light and dark themes. Your choice is saved in `localStorage` and restored on the next visit.

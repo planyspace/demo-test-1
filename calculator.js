@@ -6,7 +6,29 @@ function divide(a, b) {
   return a / b;
 }
 
-const calculator = { add, subtract, multiply, divide };
+const THEME_KEY = 'theme';
+
+function nextTheme(theme) {
+  return theme === 'dark' ? 'light' : 'dark';
+}
+
+function loadTheme(storage) {
+  try {
+    return storage.getItem(THEME_KEY) === 'dark' ? 'dark' : 'light';
+  } catch (e) {
+    return 'light';
+  }
+}
+
+function saveTheme(storage, theme) {
+  try {
+    storage.setItem(THEME_KEY, theme);
+  } catch (e) {
+    // Storage unavailable (e.g. private mode): the choice just won't persist.
+  }
+}
+
+const calculator = { add, subtract, multiply, divide, nextTheme, loadTheme, saveTheme };
 
 if (typeof module !== 'undefined' && module.exports) {
   module.exports = calculator;
@@ -14,6 +36,19 @@ if (typeof module !== 'undefined' && module.exports) {
 
 if (typeof document !== 'undefined') {
   document.addEventListener('DOMContentLoaded', () => {
+    const toggle = document.getElementById('theme-toggle');
+    const applyTheme = (theme) => {
+      document.documentElement.setAttribute('data-theme', theme);
+      toggle.textContent = theme === 'dark' ? '☀️ Light mode' : '🌙 Dark mode';
+    };
+    let theme = loadTheme(window.localStorage);
+    applyTheme(theme);
+    toggle.addEventListener('click', () => {
+      theme = nextTheme(theme);
+      applyTheme(theme);
+      saveTheme(window.localStorage, theme);
+    });
+
     const form = document.getElementById('calc-form');
     const result = document.getElementById('result');
     form.addEventListener('submit', (e) => {

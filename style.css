@@ -7,3 +7,9 @@ button { background: #2563eb; color: #fff; border: none; cursor: pointer; }
 button:hover { background: #1d4ed8; }
 #result { font-weight: bold; min-height: 1.5em; }
 #result.error { color: #dc2626; }
+.theme-toggle { align-self: flex-start; margin-bottom: .75rem; background: #475569; }
+.theme-toggle:hover { background: #334155; }
+[data-theme="dark"] body { background: #0f172a; color: #e2e8f0; }
+[data-theme="dark"] .calculator { background: #1e293b; box-shadow: 0 4px 16px rgba(0,0,0,.5); }
+[data-theme="dark"] input, [data-theme="dark"] select { background: #0f172a; color: #e2e8f0; border-color: #475569; }
+[data-theme="dark"] #result.error { color: #f87171; }
